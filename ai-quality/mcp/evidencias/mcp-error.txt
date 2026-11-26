@@ -1,0 +1,8 @@
+﻿Fecha: 2026-11-26T12:34:38.129Z
+Herramienta: consultar_resultado_prueba
+Argumentos: { id: 'CA-999' }
+{
+  "id": "CA-999",
+  "estado": "NO_ENCONTRADA",
+  "mensaje": "No existe evidencia para esta prueba"
+}
