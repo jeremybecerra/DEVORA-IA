@@ -1,0 +1,32 @@
+﻿fecha: 2026-11-26T08:25:57.8787337-04:00
+commit: 6fb0a324aee3d89b7e191af8c135b0e792ec0ea6
+codigo_salida: 0
+TAP version 13
+# Subtest: Pedidos
+    # Subtest: CA-07: la misma Idempotency-Key no duplica el pedido
+    ok 1 - CA-07: la misma Idempotency-Key no duplica el pedido
+      ---
+      duration_ms: 75.9074
+      type: 'test'
+      ...
+    # Subtest: CA-07: la misma clave usada por otro comensal no devuelve un pedido ajeno
+    ok 2 - CA-07: la misma clave usada por otro comensal no devuelve un pedido ajeno
+      ---
+      duration_ms: 13.9055
+      type: 'test'
+      ...
+    1..2
+ok 1 - Pedidos
+  ---
+  duration_ms: 90.6618
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 373.0613

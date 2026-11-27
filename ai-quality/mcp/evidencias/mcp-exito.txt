@@ -1,0 +1,17 @@
+﻿Fecha: 2026-11-26T12:34:33.911Z
+Herramienta: consultar_resultado_prueba
+Argumentos: { id: 'CA-07' }
+{
+  "id": "CA-07",
+  "estado": "APROBADA",
+  "descripcion": "Verificaci├│n de idempotencia",
+  "entorno": "memoria",
+  "evidencia": {
+    "archivo": "ai-quality/mcp/evidencias/CA-07.txt",
+    "registro": "∩╗┐fecha: 2026-11-26T08:25:57.8787337-04:00\r\ncommit: 6fb0a324aee3d89b7e191af8c135b0e792ec0ea6\r\ncodigo_salida: 0\r\nTAP version 13\r\n# Subtest: Pedidos\r\n    # Subtest: CA-07: la misma Idempotency-Key no duplica el pedido\r\n    ok 1 - CA-07: la misma Idempotency-Key no duplica el pedido\r\n      ---\r\n      duration_ms: 75.9074\r\n      type: 'test'\r\n      ...\r\n    # Subtest: CA-07: la misma clave usada por otro comensal no devuelve un pedido ajeno\r\n    ok 2 - CA-07: la misma clave usada por otro comensal no devuelve un pedido ajeno\r\n      ---\r\n      duration_ms: 13.9055\r\n      type: 'test'\r\n      ...\r\n    1..2\r\nok 1 - Pedidos\r\n  ---\r\n  duration_ms: 90.6618\r\n  type: 'suite'\r\n  ...\r\n1..1\r\n# tests 2\r\n# suites 1\r\n# pass 2\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 373.0613\r\n"
+  },
+  "limitaciones": [
+    "No demuestra seguridad ante solicitudes simult├íneas",
+    "No verifica persistencia despu├⌐s de reiniciar MySQL"
+  ]
+}
