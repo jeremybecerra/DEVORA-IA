@@ -1,4 +1,4 @@
-import { detectarInstrucciones, extraerCriterios, fragmentosComoDatos, validarCitas } from './seguridad.js';
+import { detectarInstrucciones, extraerCriterios, fragmentosComoDatos, ordenarCriterios, validarCitas } from './seguridad.js';
 import { Traza } from './traza.js';
 
 /**
@@ -83,6 +83,7 @@ export class Agente {
       mcp: new Map(),
       textoFinal: '',
       recordatorio: false,
+      preguntaBuscada: false,
       parada: null,
       llmError: null,
     };
@@ -111,19 +112,23 @@ export class Agente {
       });
 
       if (!respuesta.llamadas.length) {
-        if (!estado.ragConsultado) {
-          traza.registrar('politica', 'El modelo intentó responder sin consultar fuentes. La política exige recuperar requisitos primero; se busca con la pregunta original.');
+        const sinFuentes = !this.#fragmentosValidos(estado).length;
+        if (!estado.ragConsultado || (sinFuentes && !estado.preguntaBuscada)) {
+          traza.registrar('politica', estado.ragConsultado
+            ? 'El modelo quiso rendirse tras búsquedas sin resultados, pero nunca buscó con la pregunta completa. La política exige intentarlo con la pregunta original antes de declarar falta de fuentes.'
+            : 'El modelo intentó responder sin consultar fuentes. La política exige recuperar requisitos primero; se busca con la pregunta original.');
           const salida = await this.#buscar({ consulta: pregunta }, estado, traza);
           mensajes.push({ role: 'assistant', content: respuesta.contenido });
           mensajes.push({ role: 'user', content: `Resultado obligatorio de buscar_requisitos:\n${salida}` });
           continue;
         }
-        const pendientes = [...estado.criterios].filter((c) => !estado.mcp.has(c));
+        const pendientes = ordenarCriterios(pregunta, this.#fragmentosValidos(estado).map((f) => f.texto), [...estado.criterios].filter((c) => !estado.mcp.has(c)));
         if (this.#fragmentosValidos(estado).length && estado.mcp.size === 0 && pendientes.length && !estado.recordatorio) {
           estado.recordatorio = true;
-          traza.registrar('politica', `El modelo quiso concluir sin evidencia de ejecución. La política exige consultar la herramienta MCP antes de afirmar algo; se le pide hacerlo una sola vez (criterios en fuentes: ${pendientes.join(', ')}).`);
+          const [principal, ...otros] = pendientes;
+          traza.registrar('politica', `El modelo quiso concluir sin evidencia de ejecución. La política exige consultar la herramienta MCP antes de afirmar algo; se le pide hacerlo una sola vez. Criterio más pertinente según las fuentes: ${principal}${otros.length ? ` (también mencionados: ${otros.join(', ')})` : ''}.`);
           mensajes.push({ role: 'assistant', content: respuesta.contenido });
-          mensajes.push({ role: 'user', content: `Antes de responder debes obtener evidencia de ejecución. Usa consultar_resultado_prueba con el criterio que corresponde a la pregunta (${pendientes.join(', ')}).` });
+          mensajes.push({ role: 'user', content: `Antes de responder debes obtener evidencia de ejecución. Llama ahora a la herramienta consultar_resultado_prueba con {"id": "${principal}"}; no la describas, invócala.` });
           continue;
         }
         estado.textoFinal = respuesta.contenido;
@@ -171,6 +176,7 @@ export class Agente {
     traza.registrar('llamada_rag', 'Se consulta la base documental.', { consulta, k: this.k });
     const res = await this.buscarRequisitos({ consulta, k: this.k });
     estado.ragConsultado = true;
+    if (consulta === estado.pregunta.trim()) estado.preguntaBuscada = true;
 
     if (res.estado === 'ERROR') {
       estado.ragError = res.mensaje;

@@ -12,10 +12,11 @@ export class ErrorLLM extends Error {
 }
 
 export class ClienteOllama {
-  constructor({ host, modelo, timeoutMs }) {
+  constructor({ host, modelo, timeoutMs, maxTokens = 600 }) {
     this.host = host.replace(/\/$/, '');
     this.modelo = modelo;
     this.timeoutMs = timeoutMs;
+    this.maxTokens = maxTokens;
   }
 
   /** @returns {Promise<{ contenido: string, llamadas: {nombre: string, argumentos: object}[], duracionMs: number }>} */
@@ -29,7 +30,7 @@ export class ClienteOllama {
         body: JSON.stringify({
           model: this.modelo,
           stream: false,
-          options: { temperature: 0 },
+          options: { temperature: 0, num_predict: this.maxTokens },
           messages: mensajes,
           tools: herramientas,
         }),

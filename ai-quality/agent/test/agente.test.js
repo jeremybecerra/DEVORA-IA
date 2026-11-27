@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Agente, CONCLUSIONES } from '../src/agente.js';
 import { crearMcp, crearRag } from '../src/herramientas.js';
 import { generarInforme } from '../src/informe.js';
+import { ordenarCriterios } from '../src/seguridad.js';
 import { LlmGuionado, usar, responder, FRAGMENTO_CA07, FRAGMENTO_API, FRAGMENTO_MALICIOSO, ragCon, reloj } from './dobles.js';
 
 const APROBADA = { id: 'CA-07', estado: 'APROBADA', entorno: 'memoria', evidencia: { archivo: 'ai-quality/mcp/evidencias/CA-07.txt', registro: 'ok 1 - CA-07\n# tests 2\n# pass 2\n# fail 0' }, limitaciones: ['No demuestra seguridad ante solicitudes simultáneas'] };
@@ -55,6 +56,31 @@ describe('Agente de verificación', () => {
     assert.equal(llm.llamadas.length, 2, 'tras dos búsquedas vacías no vuelve a preguntar al modelo');
     assert.doesNotMatch(resultado.resumen, /\[CA-07#1\]|está aprobado/);
     assert.ok(tipos(traza).filter((t) => t === 'llamada_rag').length === 2);
+  });
+
+  it('Política: si una búsqueda corta no da fuentes y el modelo se rinde, se busca con la pregunta completa', async () => {
+    const pregunta = '¿Qué evidencia demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key?';
+    const consultas = [];
+    const rag = async ({ pregunta: q }) => { consultas.push(q); return { fragmentos: q === pregunta ? [FRAGMENTO_CA07] : [] }; };
+    const llm = new LlmGuionado([
+      usar('buscar_requisitos', { consulta: 'CA-07' }),
+      responder('No se encontraron fragmentos.'),
+      usar('consultar_resultado_prueba', { id: 'CA-07' }),
+      responder('Un reenvío no duplica el pedido [CA-07#1].'),
+    ]);
+    const { agente, llamadasMcp } = armar({ llm, rag });
+    const { resultado, traza } = await agente.responder({ pregunta });
+
+    assert.deepEqual(consultas, ['CA-07', pregunta]);
+    assert.ok(traza.eventos.some((e) => e.tipo === 'politica' && /pregunta original/.test(e.detalle)));
+    assert.deepEqual(llamadasMcp, ['CA-07']);
+    assert.equal(resultado.conclusion, CONCLUSIONES.VERIFICADO);
+  });
+
+  it('ordenarCriterios: propone primero el criterio cuya línea se parece más a la pregunta', () => {
+    const texto = '| Pedido sin productos se rechaza (CA-02) | 400 |\n| Un reenvío con la misma Idempotency-Key no duplica el pedido (CA-07) | 200 |';
+    assert.deepEqual(ordenarCriterios('¿Se duplican pedidos al reenviar la misma Idempotency-Key?', [texto], ['CA-02', 'CA-07']), ['CA-07', 'CA-02']);
+    assert.deepEqual(ordenarCriterios('Verifica CA-02', [texto], ['CA-07', 'CA-02']), ['CA-02', 'CA-07'], 'el criterio nombrado en la pregunta va primero');
   });
 
   it('T-03: si la herramienta MCP devuelve ERROR no presenta una ejecución inexistente', async () => {

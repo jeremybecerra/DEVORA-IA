@@ -37,7 +37,7 @@ if (!pregunta) {
 }
 
 const agente = new Agente({
-  llm: new ClienteOllama({ host: config.ollamaHost, modelo: config.ollamaModelo, timeoutMs: config.ollamaTimeoutMs }),
+  llm: new ClienteOllama({ host: config.ollamaHost, modelo: config.ollamaModelo, timeoutMs: config.ollamaTimeoutMs, maxTokens: config.ollamaMaxTokens }),
   buscarRequisitos: crearRag({ modulo: ragModulo }),
   consultarResultadoPrueba: crearMcp(),
   maxPasos: config.maxPasos,

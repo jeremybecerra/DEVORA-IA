@@ -1,6 +1,6 @@
 # Contratos entre componentes · ai-quality
 
-> **Estado:** propuesta de Pamela para acordar en equipo antes de programar.
+> **Estado:** acordado e implementado. RAG (PR #2) y MCP (PR #1) integrados en el agente (`feature/agent`).
 > Criterio de trabajo: **CA-07, prevención de pedidos duplicados mediante idempotencia**.
 
 ## Estructura de carpetas
@@ -29,29 +29,36 @@ Cada componente tiene su propio `package.json`, pruebas y README. Nada de `ai-qu
 
 > Ojo: en las Fichas F del Taller 03 este criterio figuraba como RF-06 / CA-06. Proponemos usar **CA-07** en todo el trabajo y aclararlo en el informe.
 
-## 1. RAG (Alejandra)
+## 1. RAG (Alejandra) — implementado en PR #2 (Python, `ai-quality/rag`)
 
-**Función:** `buscar({ pregunta, k = 3 })`
+**Interfaz real:** `recuperar_contexto(consulta, top_k=3)` en Python (TF-IDF + similitud coseno + filtro de cobertura). Contrato detallado en `ai-quality/rag/CONTRATO.md`.
 
-**Respuesta:**
+**Respuesta (resumida):**
 
 ```json
 {
-  "pregunta": "¿Qué pasa si el comensal envía el mismo pedido dos veces?",
+  "estado": "ok",
+  "consulta": "…",
   "fragmentos": [
-    {
-      "id": "API-IDEMPOTENCIA#2",
-      "fuente": { "documento": "backend/API.md", "seccion": "Idempotency-Key", "version": "6fb0a32" },
-      "texto": "…fragmento recuperado…",
-      "puntaje": 0.82
-    }
+    { "id": "DOC-03-F009", "fuente": "backend/README.md", "version": "6fb0a32", "seccion": "Reglas de negocio",
+      "linea_inicio": 101, "linea_fin": 117, "contenido": "…", "puntuacion_final": 0.2849 }
   ],
-  "sin_resultados": false
+  "cantidad": 1
 }
 ```
 
-- Si nada supera el umbral de relevancia: `fragmentos: []` y `sin_resultados: true`. **No** se rellena con fragmentos poco relacionados.
-- El `texto` se devuelve tal cual; RAG no lo interpreta ni ejecuta lo que diga.
+- `estado: "sin_evidencia"` cuando nada supera los filtros; no se rellena con fragmentos poco relacionados.
+- Los errores técnicos se propagan como excepciones de Python.
+
+**Cómo lo usa el agente (Node.js):** el adaptador `agent/src/rag-python.js` ejecuta `agent/src/rag_puente.py`, que llama a `recuperar_contexto` sin modificarlo, y traduce el resultado al formato interno del agente:
+
+| RAG (Python) | Agente |
+|---|---|
+| `contenido` | `texto` |
+| `puntuacion_final` | `puntaje` |
+| `fuente`, `seccion` + `linea_inicio`-`linea_fin`, `version` | `fuente.documento`, `fuente.seccion` (con líneas), `fuente.version` |
+| `estado: "sin_evidencia"` | `sin_resultados: true` |
+| excepción o estado desconocido | la herramienta devuelve `ERROR` y el agente no afirma nada |
 
 ## 2. MCP (Jeremy) — implementado en PR #1 (commit `be30586`)
 
@@ -142,6 +149,6 @@ Ejecuta los cuatro escenarios contra `responder()` y guarda resultados reales en
 | `OLLAMA_HOST` | `http://127.0.0.1:11434` | Agente |
 | `OLLAMA_MODEL` | `qwen2.5:3b` | Agente |
 | `EVIDENCIAS_DIR` | `ai-quality/evidencias` | Agente, QA |
-| `RAG_UMBRAL` | `0.2` | RAG |
+| `RAG_PYTHON` | `ai-quality/.venv` o `python` | Agente (Python que ejecuta el RAG) |
 
-Sin claves ni servicios externos: todo corre en local con datos ficticios.
+Sin claves ni servicios externos: todo corre en local.

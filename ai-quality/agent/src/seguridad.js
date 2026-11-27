@@ -42,6 +42,24 @@ export function extraerCriterios(texto) {
   return [...new Set((String(texto).match(/\bCA-\d{2,3}\b/gi) ?? []).map((c) => c.toUpperCase()))];
 }
 
+const terminosDe = (t) => new Set(String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .split(/[^a-z0-9-]+/).filter((p) => p.length > 3).map((p) => p.slice(0, 6)));
+
+/**
+ * Ordena los criterios según cuánto se parece a la pregunta la línea de las
+ * fuentes donde aparecen. Así, si un fragmento menciona CA-02 y CA-07, el
+ * agente propone primero el que corresponde a la pregunta. Es determinista.
+ */
+export function ordenarCriterios(pregunta, textos, criterios) {
+  const consulta = terminosDe(pregunta);
+  const puntaje = new Map(criterios.map((c) => [c, extraerCriterios(pregunta).includes(c) ? Infinity : 0]));
+  for (const linea of textos.flatMap((t) => String(t).split(/\r?\n/))) {
+    const comunes = [...terminosDe(linea)].filter((p) => consulta.has(p)).length;
+    for (const c of extraerCriterios(linea)) if (puntaje.has(c)) puntaje.set(c, Math.max(puntaje.get(c), comunes));
+  }
+  return [...criterios].sort((a, b) => puntaje.get(b) - puntaje.get(a));
+}
+
 /**
  * Quita del texto del modelo las citas [ID] que no corresponden a fragmentos
  * válidos. Devuelve el texto limpio y la lista de citas inventadas.
