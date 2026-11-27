@@ -1,0 +1,24 @@
+==================================================
+DEVORA-IA - CARGA DOCUMENTAL RAG
+==================================================
+Documentos cargados: 3
+--------------------------------------------------
+ID: DOC-01
+Titulo: Documentación general de DEVORA
+Origen: README.md
+Version: 6fb0a32
+Caracteres: 22582
+--------------------------------------------------
+ID: DOC-02
+Titulo: Contrato de la API REST
+Origen: backend/API.md
+Version: 6fb0a32
+Caracteres: 6479
+--------------------------------------------------
+ID: DOC-03
+Titulo: Documentación técnica del backend
+Origen: backend/README.md
+Version: 6fb0a32
+Caracteres: 8394
+==================================================
+Carga documental completada correctamente.
