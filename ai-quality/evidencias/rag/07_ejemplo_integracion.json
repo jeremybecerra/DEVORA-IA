@@ -1,0 +1,55 @@
+[
+    {
+        "estado": "ok",
+        "consulta": "¿Qué sucede cuando se intenta registrar un pedido sin productos?",
+        "mensaje": "Se recuperaron fragmentos candidatos. Su suficiencia debe verificarse antes de formular una conclusion.",
+        "fragmentos": [
+            {
+                "id": "DOC-01-F028",
+                "documento_id": "DOC-01",
+                "titulo": "Documentación general de DEVORA",
+                "fuente": "README.md",
+                "version": "6fb0a32",
+                "seccion": "Criterios de aceptación verificados",
+                "linea_inicio": 388,
+                "linea_fin": 394,
+                "contenido": "### Criterios de aceptación verificados\n\n| ID | Escenario | Resultado esperado | Resultado observado |\n|---|---|---|---|\n| CA-01 | Pedido válido | Registrar el pedido y mostrar el total correcto. | Pedido 4, Bs 47, visible en ambas interfaces. Aprobado. |\n| CA-02 | Pedido sin productos | Rechazar la solicitud sin registrar un pedido vacío. | HTTP 400, `DATOS_INVALIDOS`; 4 pedidos antes y 4 después. Aprobado. |\n",
+                "relevancia": 0.3847,
+                "cobertura": 1.0,
+                "terminos_coincidentes": [
+                    "pedido",
+                    "producto",
+                    "registr",
+                    "sin"
+                ],
+                "puntuacion_final": 0.5693
+            },
+            {
+                "id": "DOC-02-F019",
+                "documento_id": "DOC-02",
+                "titulo": "Contrato de la API REST",
+                "fuente": "backend/API.md",
+                "version": "6fb0a32",
+                "seccion": "`POST /api/pedidos/:id/items` → `200`",
+                "linea_inicio": 145,
+                "linea_fin": 151,
+                "contenido": "### `POST /api/pedidos/:id/items` → `200`\nAgrega productos a un pedido existente; si el producto ya estaba, suma la cantidad y recalcula el total. Si dos solicitudes agregan productos al mismo tiempo, el servidor las aplica una detrás de otra y no se pierde ninguna.\n```json\n{ \"items\": [{ \"productoId\": 5, \"cantidad\": 1 }] }\n```\n`409 PEDIDO_CERRADO` si el pedido ya está `listo`, `entregado` o `cancelado`.\n",
+                "relevancia": 0.0597,
+                "cobertura": 0.5,
+                "terminos_coincidentes": [
+                    "pedido",
+                    "producto"
+                ],
+                "puntuacion_final": 0.1918
+            }
+        ],
+        "cantidad": 2
+    },
+    {
+        "estado": "sin_evidencia",
+        "consulta": "¿Qué algoritmo utiliza DEVORA para reconocer rostros de comensales?",
+        "mensaje": "No se encontraron fragmentos con similitud y cobertura suficientes.",
+        "fragmentos": [],
+        "cantidad": 0
+    }
+]
