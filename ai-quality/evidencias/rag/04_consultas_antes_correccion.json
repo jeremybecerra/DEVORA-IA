@@ -1,0 +1,178 @@
+[
+    {
+        "id": "RAG-01",
+        "fecha": "2026-11-26T21:33:17.848922-04:00",
+        "consulta": "¿Qué condiciones debe cumplir un pedido individual para registrarse correctamente y cómo se calcula su total?",
+        "estado_esperado": "ok",
+        "estado_observado": "ok",
+        "coincide_estado": true,
+        "verificacion_documental": "pendiente",
+        "resultado": {
+            "estado": "ok",
+            "consulta": "¿Qué condiciones debe cumplir un pedido individual para registrarse correctamente y cómo se calcula su total?",
+            "mensaje": "Se recuperaron fragmentos documentales relevantes.",
+            "fragmentos": [
+                {
+                    "id": "DOC-02-F015",
+                    "documento_id": "DOC-02",
+                    "titulo": "Contrato de la API REST",
+                    "fuente": "backend/API.md",
+                    "version": "6fb0a32",
+                    "seccion": "`POST /api/pedidos` → `201`",
+                    "linea_inicio": 93,
+                    "linea_fin": 135,
+                    "contenido": "### `POST /api/pedidos` → `201`\nEncabezado opcional: `Idempotency-Key: <texto único por envío>` (por ejemplo `crypto.randomUUID()`). Si el mismo comensal repite la misma clave, responde `200` con el pedido ya creado y **no lo duplica**. La clave vale solo para ese comensal: otro comensal con la misma clave crea su propio pedido.\n```json\n{\n  \"mesaId\": \"01\",\n  \"comensalId\": 1,\n  \"items\": [\n    { \"productoId\": 1, \"cantidad\": 1 },\n    { \"productoId\": 4, \"cantidad\": 2 }\n  ]\n}\n```\nRespuesta (encabezado `Location: /api/pedidos/1`):\n```json\n{\n  \"id\": 1,\n  \"mesaId\": \"01\",\n  \"comensalId\": 1,\n  \"comensalNombre\": \"Pame\",\n  \"estado\": \"recibido\",\n  \"fecha\": \"2026-11-16T14:06:00.000Z\",\n  \"actualizadoEn\": \"2026-11-16T14:06:00.000Z\",\n  \"version\": 1,\n  \"detalles\": [\n    { \"productoId\": 1, \"nombre\": \"Silpancho\", \"cantidad\": 1, \"precio\": 35, \"subtotal\": 35 },\n    { \"productoId\": 4, \"nombre\": \"Salteña de pollo\", \"cantidad\": 2, \"precio\": 8, \"subtotal\": 16 }\n  ],\n  \"total\": 51\n}\n```\n- Los precios y el total los calcula el servidor con el menú; cualquier precio enviado se ignora.\n- Las fechas están en UTC (formato ISO 8601); el frontend las muestra en la hora local.\n- `version` sube cada vez que el pedido cambia (control de concurrencia).\n- Si un producto aparece dos veces en `items`, se suman las cantidades.\n\nErrores:\n\n| Caso | HTTP | Ejemplo de `mensaje` |\n|---|---|---|\n| `items` vacío (CA-02) | 400 | Agrega al menos un producto antes de confirmar. |\n| Cantidad 0, negativa, decimal o mayor a 20 | 400 | La cantidad debe ser un número entero entre 1 y 20. |\n| Producto inexistente | 404 | El producto 999 no existe en el menú. |\n| Producto agotado | 409 | «Helado de canela» ya no está disponible. Quítalo de tu pedido o elige otro producto. |",
+                    "relevancia": 0.0796
+                },
+                {
+                    "id": "DOC-01-F032",
+                    "documento_id": "DOC-01",
+                    "titulo": "Documentación general de DEVORA",
+                    "fuente": "README.md",
+                    "version": "6fb0a32",
+                    "seccion": "Reproducibilidad",
+                    "linea_inicio": 451,
+                    "linea_fin": 483,
+                    "contenido": "### Reproducibilidad\n\nEl 17 de noviembre de 2026 se verificó la instalación\ndesde una copia limpia del repositorio de GitHub,\ncorrespondiente a la revisión `7a2d6f3b140499c138ba8f8cfcb207182338c1ca`.\n\nLa instalación se realizó en la misma computadora\nde desarrollo mediante `npm ci` y la configuración\nproporcionada en `.env.example`.\n\nResultados obtenidos:\n\n- Instalación correcta de 77 paquetes.\n- Ninguna vulnerabilidad detectada por npm.\n- Servidor iniciado correctamente.\n- Fuente de datos en memoria (`memory`).\n- Registro del pedido N.º 1 en la mesa 05.\n- Comensal: Prueba Instalacion Final.\n- Productos: una Limonada y un Silpancho.\n- Total esperado y obtenido: Bs 47.\n- Visualización correcta en ambas interfaces.\n\nLa prueba permitió comprobar la reproducibilidad\ndel flujo principal sin utilizar credenciales privadas\nni configurar una base de datos MySQL.\n\nLa persistencia con MySQL se verificó de manera\nindependiente mediante las pruebas de integración.\n\nLa instalación en otros equipos y sistemas operativos\nqueda pendiente de verificación.\n\n",
+                    "relevancia": 0.0656
+                },
+                {
+                    "id": "DOC-01-F027",
+                    "documento_id": "DOC-01",
+                    "titulo": "Documentación general de DEVORA",
+                    "fuente": "README.md",
+                    "version": "6fb0a32",
+                    "seccion": "Resultado de la prueba funcional final (CA-01)",
+                    "linea_inicio": 374,
+                    "linea_fin": 387,
+                    "contenido": "### Resultado de la prueba funcional final (CA-01)\n\n| Dato | Resultado observado |\n|---|---|\n| Mesa | 05 |\n| Comensal de prueba | Prueba Integracion Final |\n| Identificador del pedido | 4 |\n| Limonada | 1 × Bs 12 |\n| Silpancho | 1 × Bs 35 |\n| Total | Bs 47 |\n| Estado | Recibido |\n\nEl pedido fue registrado desde el frontend del comensal y visualizado en el panel del restaurante. La API confirmó el total de Bs 47 y una conexión operativa con MySQL. Tras detener y reiniciar el backend, se recuperó el pedido 4 con los mismos datos, detalles, total y versión.\n",
+                    "relevancia": 0.0643
+                }
+            ],
+            "cantidad": 3
+        }
+    },
+    {
+        "id": "RAG-02",
+        "fecha": "2026-11-26T21:33:17.853688-04:00",
+        "consulta": "¿Qué sucede cuando se intenta registrar un pedido sin productos?",
+        "estado_esperado": "ok",
+        "estado_observado": "ok",
+        "coincide_estado": true,
+        "verificacion_documental": "pendiente",
+        "resultado": {
+            "estado": "ok",
+            "consulta": "¿Qué sucede cuando se intenta registrar un pedido sin productos?",
+            "mensaje": "Se recuperaron fragmentos documentales relevantes.",
+            "fragmentos": [
+                {
+                    "id": "DOC-01-F028",
+                    "documento_id": "DOC-01",
+                    "titulo": "Documentación general de DEVORA",
+                    "fuente": "README.md",
+                    "version": "6fb0a32",
+                    "seccion": "Criterios de aceptación verificados",
+                    "linea_inicio": 388,
+                    "linea_fin": 394,
+                    "contenido": "### Criterios de aceptación verificados\n\n| ID | Escenario | Resultado esperado | Resultado observado |\n|---|---|---|---|\n| CA-01 | Pedido válido | Registrar el pedido y mostrar el total correcto. | Pedido 4, Bs 47, visible en ambas interfaces. Aprobado. |\n| CA-02 | Pedido sin productos | Rechazar la solicitud sin registrar un pedido vacío. | HTTP 400, `DATOS_INVALIDOS`; 4 pedidos antes y 4 después. Aprobado. |\n",
+                    "relevancia": 0.3402
+                },
+                {
+                    "id": "DOC-02-F019",
+                    "documento_id": "DOC-02",
+                    "titulo": "Contrato de la API REST",
+                    "fuente": "backend/API.md",
+                    "version": "6fb0a32",
+                    "seccion": "`POST /api/pedidos/:id/items` → `200`",
+                    "linea_inicio": 145,
+                    "linea_fin": 151,
+                    "contenido": "### `POST /api/pedidos/:id/items` → `200`\nAgrega productos a un pedido existente; si el producto ya estaba, suma la cantidad y recalcula el total. Si dos solicitudes agregan productos al mismo tiempo, el servidor las aplica una detrás de otra y no se pierde ninguna.\n```json\n{ \"items\": [{ \"productoId\": 5, \"cantidad\": 1 }] }\n```\n`409 PEDIDO_CERRADO` si el pedido ya está `listo`, `entregado` o `cancelado`.\n",
+                    "relevancia": 0.0638
+                }
+            ],
+            "cantidad": 2
+        }
+    },
+    {
+        "id": "RAG-03",
+        "fecha": "2026-11-26T21:33:17.857293-04:00",
+        "consulta": "¿Cuál es la composición atmosférica de Saturno?",
+        "estado_esperado": "sin_evidencia",
+        "estado_observado": "ok",
+        "coincide_estado": false,
+        "verificacion_documental": "pendiente",
+        "resultado": {
+            "estado": "ok",
+            "consulta": "¿Cuál es la composición atmosférica de Saturno?",
+            "mensaje": "Se recuperaron fragmentos documentales relevantes.",
+            "fragmentos": [
+                {
+                    "id": "DOC-03-F006",
+                    "documento_id": "DOC-03",
+                    "titulo": "Documentación técnica del backend",
+                    "fuente": "backend/README.md",
+                    "version": "6fb0a32",
+                    "seccion": "Arquitectura",
+                    "linea_inicio": 62,
+                    "linea_fin": 86,
+                    "contenido": "## Arquitectura\n\nArquitectura en capas; cada capa solo conoce a la de abajo:\n\n```\nHTTP ─► routes ─► controllers ─► services ─► repositories ─► memoria | MySQL\n                                   │\n                                 domain (reglas, validaciones, errores, montos)\n```\n\n| Carpeta | Responsabilidad |\n|---|---|\n| `src/routes` | Un archivo de rutas por recurso (`mesas`, `productos`, `comensales`, `pedidos`, `pagos`, `salud`); `index.js` los monta. |\n| `src/controllers` | Un controlador por recurso: traduce la solicitud HTTP a una llamada de servicio y la respuesta a JSON. Sin reglas de negocio. |\n| `src/services` | Reglas de negocio: mesa abierta, comensal de la mesa, productos disponibles, cálculo de totales, transiciones de estado. `pago.service.js` es el módulo preparado para el siguiente incremento. |\n| `src/domain` | Validadores de entrada, reglas configurables, errores con su código HTTP y cálculo de montos en centavos. |\n| `src/repositories` | Acceso a datos. `contrato.js` define los métodos; `memory/` y `mysql/` lo implementan. |\n| `src/container.js` | Raíz de composición: elige la implementación de datos y conecta los servicios. |\n| `src/middlewares` | Seguridad, registro de solicitudes, 404 y manejo central de errores. |\n\n**Patrones aplicados**\n\n- **Repositorio:** los servicios no saben si los datos están en memoria o en MySQL. Para usar otra base basta con otra implementación del contrato (`src/repositories/contrato.js`), que además se verifica al arrancar.\n- **Inyección de dependencias:** los servicios reciben sus repositorios y otros servicios por el constructor. Por eso las pruebas usan datos en memoria sin cambiar el código.\n- **Fábrica de la aplicación:** `createApp()` arma Express sin abrir puertos; lo usan el servidor y las pruebas.",
+                    "relevancia": 0.0594
+                }
+            ],
+            "cantidad": 1
+        }
+    },
+    {
+        "id": "RAG-04",
+        "fecha": "2026-11-26T21:33:17.863767-04:00",
+        "consulta": "¿Qué algoritmo utiliza DEVORA para reconocer rostros de comensales?",
+        "estado_esperado": "sin_evidencia",
+        "estado_observado": "ok",
+        "coincide_estado": false,
+        "verificacion_documental": "pendiente",
+        "resultado": {
+            "estado": "ok",
+            "consulta": "¿Qué algoritmo utiliza DEVORA para reconocer rostros de comensales?",
+            "mensaje": "Se recuperaron fragmentos documentales relevantes.",
+            "fragmentos": [
+                {
+                    "id": "DOC-02-F011",
+                    "documento_id": "DOC-02",
+                    "titulo": "Contrato de la API REST",
+                    "fuente": "backend/API.md",
+                    "version": "6fb0a32",
+                    "seccion": "Comensales",
+                    "linea_inicio": 76,
+                    "linea_fin": 77,
+                    "contenido": "## Comensales\n",
+                    "relevancia": 0.4139
+                },
+                {
+                    "id": "DOC-02-F013",
+                    "documento_id": "DOC-02",
+                    "titulo": "Contrato de la API REST",
+                    "fuente": "backend/API.md",
+                    "version": "6fb0a32",
+                    "seccion": "`GET /api/comensales/:id`",
+                    "linea_inicio": 88,
+                    "linea_fin": 90,
+                    "contenido": "### `GET /api/comensales/:id`\nDevuelve el comensal o `404`.\n",
+                    "relevancia": 0.1645
+                },
+                {
+                    "id": "DOC-01-F005",
+                    "documento_id": "DOC-01",
+                    "titulo": "Documentación general de DEVORA",
+                    "fuente": "README.md",
+                    "version": "6fb0a32",
+                    "seccion": "4. Arquitectura",
+                    "linea_inicio": 35,
+                    "linea_fin": 50,
+                    "contenido": "## 4. Arquitectura\n\nDEVORA utiliza una arquitectura cliente-servidor. Las dos interfaces web se comunican con el backend mediante HTTP y JSON; ninguna accede directamente a MySQL.\n\n```mermaid\nflowchart LR\n    C[Frontend del comensal] -->|HTTP / JSON| API[API REST - Node.js y Express]\n    P[Panel del restaurante] -->|HTTP / JSON| API\n    API --> S[Servicios y dominio]\n    S --> R[Repositorios]\n    R --> M[(MySQL)]\n    R --> D[Datos en memoria]\n```\n\nEl backend selecciona una fuente de datos mediante `DATA_SOURCE`: `memory` o `mysql`. El repositorio simulado del frontend es independiente de estas dos opciones y se utiliza únicamente con el parámetro `demo=1`.\n",
+                    "relevancia": 0.1381
+                }
+            ],
+            "cantidad": 3
+        }
+    }
+]

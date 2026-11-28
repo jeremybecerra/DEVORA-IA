@@ -1,0 +1,218 @@
+{
+  "inicio": "2026-11-27T04:29:23.340Z",
+  "resultado": {
+    "conclusion": "evidencia_insuficiente",
+    "motivo": "No se consultó evidencia de ejecución; la documentación sola no demuestra que el criterio se cumple.",
+    "resumen": "No se puede afirmar que el criterio se cumple. No se consultó evidencia de ejecución; la documentación sola no demuestra que el criterio se cumple.",
+    "fuentes": [
+      "DOC-03-F009",
+      "DOC-02-F015"
+    ],
+    "fuentes_detalle": [
+      {
+        "id": "DOC-03-F009",
+        "documento": "backend/README.md",
+        "seccion": "Reglas de negocio (líneas 101-117)",
+        "version": "6fb0a32"
+      },
+      {
+        "id": "DOC-02-F015",
+        "documento": "backend/API.md",
+        "seccion": "`POST /api/pedidos` → `201` (líneas 93-135)",
+        "version": "6fb0a32"
+      }
+    ],
+    "fragmentos_descartados": [],
+    "herramienta": "consultar_resultado_prueba",
+    "pruebas": [],
+    "limites": [
+      "La conclusión la calcula el código a partir de los registros; el modelo de lenguaje solo redacta el resumen."
+    ],
+    "modelo": "qwen2.5:3b (Ollama local)"
+  },
+  "eventos": [
+    {
+      "paso": 1,
+      "ts": "2026-11-27T04:29:23.340Z",
+      "tipo": "solicitud",
+      "detalle": "¿Qué evidencia demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key?"
+    },
+    {
+      "paso": 2,
+      "ts": "2026-11-27T04:29:23.342Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 1)."
+    },
+    {
+      "paso": 3,
+      "ts": "2026-11-27T04:29:27.724Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone usar herramientas.",
+      "datos": {
+        "llamadas": [
+          {
+            "nombre": "buscar_requisitos",
+            "argumentos": {
+              "consulta": "CA-07"
+            }
+          }
+        ],
+        "texto": "Para responder a esta pregunta, necesitamos verificar si el criterio de aceptación CA-07 menciona o prueba la idempotencia de los pedidos. Vamos a buscar por el criterio CA-07 primero.\n\n",
+        "duracion_ms": 4382
+      }
+    },
+    {
+      "paso": 4,
+      "ts": "2026-11-27T04:29:27.724Z",
+      "tipo": "llamada_rag",
+      "detalle": "Se consulta la base documental.",
+      "datos": {
+        "consulta": "CA-07",
+        "k": 3
+      }
+    },
+    {
+      "paso": 5,
+      "ts": "2026-11-27T04:29:30.023Z",
+      "tipo": "resultado_rag",
+      "detalle": "0 fragmento(s) recuperado(s).",
+      "datos": {
+        "fragmentos": []
+      }
+    },
+    {
+      "paso": 6,
+      "ts": "2026-11-27T04:29:30.024Z",
+      "tipo": "decision",
+      "detalle": "Sin fuentes utilizables en esta búsqueda; se permite una reformulación."
+    },
+    {
+      "paso": 7,
+      "ts": "2026-11-27T04:29:30.024Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 2)."
+    },
+    {
+      "paso": 8,
+      "ts": "2026-11-27T04:29:38.503Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone responder.",
+      "datos": {
+        "llamadas": [],
+        "texto": "No se encontraron fragmentos que mencionen específicamente el criterio de aceptación CA-07. Vamos a intentar buscar por la idempotencia de los pedidos directamente.\n\nPara ello, necesitamos consultar el resultado de una prueba de idempotencia de un criterio de aceptación. Vamos a intentar buscar por el criterio de aceptación que podría estar relacionado con la idempotencia de los pedidos.\n\nPodría ser que el criterio de aceptación que estamos buscando tenga un ID similar al de un criterio que menciona la idempotencia, como CA-05 o CA-06. Vamos a intentar buscar por uno de estos criterios.\n\nPodem",
+        "duracion_ms": 8479
+      }
+    },
+    {
+      "paso": 9,
+      "ts": "2026-11-27T04:29:38.503Z",
+      "tipo": "politica",
+      "detalle": "El modelo quiso rendirse tras búsquedas sin resultados, pero nunca buscó con la pregunta completa. La política exige intentarlo con la pregunta original antes de declarar falta de fuentes."
+    },
+    {
+      "paso": 10,
+      "ts": "2026-11-27T04:29:38.503Z",
+      "tipo": "llamada_rag",
+      "detalle": "Se consulta la base documental.",
+      "datos": {
+        "consulta": "¿Qué evidencia demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key?",
+        "k": 3
+      }
+    },
+    {
+      "paso": 11,
+      "ts": "2026-11-27T04:29:40.851Z",
+      "tipo": "resultado_rag",
+      "detalle": "2 fragmento(s) recuperado(s).",
+      "datos": {
+        "fragmentos": [
+          {
+            "id": "DOC-03-F009",
+            "documento": "backend/README.md",
+            "seccion": "Reglas de negocio (líneas 101-117)",
+            "version": "6fb0a32",
+            "puntaje": 0.2849
+          },
+          {
+            "id": "DOC-02-F015",
+            "documento": "backend/API.md",
+            "seccion": "`POST /api/pedidos` → `201` (líneas 93-135)",
+            "version": "6fb0a32",
+            "puntaje": 0.2525
+          }
+        ]
+      }
+    },
+    {
+      "paso": 12,
+      "ts": "2026-11-27T04:29:40.851Z",
+      "tipo": "decision",
+      "detalle": "Hay 2 fuente(s) utilizable(s) que mencionan CA-02, CA-07; corresponde consultar la evidencia de ejecución por MCP."
+    },
+    {
+      "paso": 13,
+      "ts": "2026-11-27T04:29:40.851Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 3)."
+    },
+    {
+      "paso": 14,
+      "ts": "2026-11-27T04:29:52.975Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone responder.",
+      "datos": {
+        "llamadas": [],
+        "texto": "La evidencia que demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key se encuentra en el criterio de aceptación CA-07. Este criterio menciona que un reenvío con la misma Idempotency-Key no duplica el pedido, respondiendo con un 200 y con el pedido existente.",
+        "duracion_ms": 12124
+      }
+    },
+    {
+      "paso": 15,
+      "ts": "2026-11-27T04:29:52.975Z",
+      "tipo": "politica",
+      "detalle": "El modelo quiso concluir sin evidencia de ejecución. La política exige consultar la herramienta MCP antes de afirmar algo; se le pide hacerlo una sola vez (criterios en fuentes: CA-02, CA-07)."
+    },
+    {
+      "paso": 16,
+      "ts": "2026-11-27T04:29:52.975Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 4)."
+    },
+    {
+      "paso": 17,
+      "ts": "2026-11-27T04:29:59.359Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone responder.",
+      "datos": {
+        "llamadas": [],
+        "texto": "Para obtener la evidencia de ejecución del criterio de aceptación CA-07, necesitamos llamar a la función consultar_resultado_prueba con el ID del criterio CA-07.\n\nVoyamos a hacer esa llamada.\n\n",
+        "duracion_ms": 6384
+      }
+    },
+    {
+      "paso": 18,
+      "ts": "2026-11-27T04:29:59.359Z",
+      "tipo": "decision",
+      "detalle": "El modelo decide responder sin consultar evidencia de ejecución; la conclusión no podrá ser afirmativa."
+    },
+    {
+      "paso": 19,
+      "ts": "2026-11-27T04:29:59.359Z",
+      "tipo": "politica",
+      "detalle": "Se descarta la redacción del modelo: sin evidencia suficiente, el resumen lo genera el código para no afirmar éxito."
+    },
+    {
+      "paso": 20,
+      "ts": "2026-11-27T04:29:59.360Z",
+      "tipo": "conclusion",
+      "detalle": "evidencia_insuficiente: No se consultó evidencia de ejecución; la documentación sola no demuestra que el criterio se cumple.",
+      "datos": {
+        "fuentes": [
+          "DOC-03-F009",
+          "DOC-02-F015"
+        ],
+        "pruebas": []
+      }
+    }
+  ]
+}

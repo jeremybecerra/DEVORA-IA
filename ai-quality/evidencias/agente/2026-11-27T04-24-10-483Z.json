@@ -1,0 +1,113 @@
+{
+  "inicio": "2026-11-27T04:24:10.483Z",
+  "resultado": {
+    "conclusion": "evidencia_insuficiente",
+    "motivo": "La documentación no contiene fuentes utilizables para responder la pregunta.",
+    "resumen": "No se puede afirmar que el criterio se cumple. La documentación no contiene fuentes utilizables para responder la pregunta.",
+    "fuentes": [],
+    "fuentes_detalle": [],
+    "fragmentos_descartados": [],
+    "herramienta": "consultar_resultado_prueba",
+    "pruebas": [],
+    "limites": [
+      "La conclusión la calcula el código a partir de los registros; el modelo de lenguaje solo redacta el resumen."
+    ],
+    "modelo": "qwen2.5:3b (Ollama local)"
+  },
+  "eventos": [
+    {
+      "paso": 1,
+      "ts": "2026-11-27T04:24:10.483Z",
+      "tipo": "solicitud",
+      "detalle": "¿Qué evidencia demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key?"
+    },
+    {
+      "paso": 2,
+      "ts": "2026-11-27T04:24:10.486Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 1)."
+    },
+    {
+      "paso": 3,
+      "ts": "2026-11-27T04:24:39.216Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone usar herramientas.",
+      "datos": {
+        "llamadas": [
+          {
+            "nombre": "buscar_requisitos",
+            "argumentos": {
+              "consulta": "CA-07"
+            }
+          }
+        ],
+        "texto": "Para responder a esta pregunta, necesitamos verificar si el criterio de aceptación CA-07 menciona o prueba la idempotencia de los pedidos. Vamos a buscar por el criterio CA-07 primero.\n\n",
+        "duracion_ms": 28730
+      }
+    },
+    {
+      "paso": 4,
+      "ts": "2026-11-27T04:24:39.217Z",
+      "tipo": "llamada_rag",
+      "detalle": "Se consulta la base documental.",
+      "datos": {
+        "consulta": "CA-07",
+        "k": 3
+      }
+    },
+    {
+      "paso": 5,
+      "ts": "2026-11-27T04:24:42.344Z",
+      "tipo": "resultado_rag",
+      "detalle": "0 fragmento(s) recuperado(s).",
+      "datos": {
+        "fragmentos": []
+      }
+    },
+    {
+      "paso": 6,
+      "ts": "2026-11-27T04:24:42.344Z",
+      "tipo": "decision",
+      "detalle": "Sin fuentes utilizables en esta búsqueda; se permite una reformulación."
+    },
+    {
+      "paso": 7,
+      "ts": "2026-11-27T04:24:42.344Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 2)."
+    },
+    {
+      "paso": 8,
+      "ts": "2026-11-27T04:24:47.453Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone responder.",
+      "datos": {
+        "llamadas": [],
+        "texto": "No se encontraron fragmentos que mencionen específicamente el criterio de aceptación CA-07. Vamos a intentar buscar por la idempotencia de los pedidos directamente.\n\nPara ello, necesitamos consultar el resultado de una prueba de idempotencia de un criterio de aceptación. Vamos a intentar buscar por el criterio de aceptación que podría estar relacionado con la idempotencia de los pedidos.\n\nPodría ser que el criterio de aceptación que estamos buscando tenga un ID similar al de un criterio que menciona la idempotencia, como CA-05 o CA-06. Vamos a intentar buscar por uno de estos criterios.\n\nPodem",
+        "duracion_ms": 5109
+      }
+    },
+    {
+      "paso": 9,
+      "ts": "2026-11-27T04:24:47.453Z",
+      "tipo": "decision",
+      "detalle": "El modelo decide responder sin consultar evidencia de ejecución; la conclusión no podrá ser afirmativa."
+    },
+    {
+      "paso": 10,
+      "ts": "2026-11-27T04:24:47.453Z",
+      "tipo": "politica",
+      "detalle": "Se descarta la redacción del modelo: sin evidencia suficiente, el resumen lo genera el código para no afirmar éxito."
+    },
+    {
+      "paso": 11,
+      "ts": "2026-11-27T04:24:47.453Z",
+      "tipo": "conclusion",
+      "detalle": "evidencia_insuficiente: La documentación no contiene fuentes utilizables para responder la pregunta.",
+      "datos": {
+        "fuentes": [],
+        "pruebas": []
+      }
+    }
+  ]
+}

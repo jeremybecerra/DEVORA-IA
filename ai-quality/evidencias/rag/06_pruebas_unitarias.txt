@@ -1,0 +1,17 @@
+test_01_carga_documental (__main__.PruebasRAG.test_01_carga_documental) ... ok
+test_02_fragmentos_identificables (__main__.PruebasRAG.test_02_fragmentos_identificables) ... ok
+test_03_trazabilidad_documental (__main__.PruebasRAG.test_03_trazabilidad_documental) ... ok
+test_04_consulta_pedido_valido (__main__.PruebasRAG.test_04_consulta_pedido_valido) ... ok
+test_05_consulta_pedido_vacio (__main__.PruebasRAG.test_05_consulta_pedido_vacio) ... ok
+test_06_consulta_fuera_de_dominio (__main__.PruebasRAG.test_06_consulta_fuera_de_dominio) ... ok
+test_07_funcionalidad_no_documentada (__main__.PruebasRAG.test_07_funcionalidad_no_documentada) ... ok
+test_08_consulta_vacia (__main__.PruebasRAG.test_08_consulta_vacia) ... ok
+test_09_tipo_consulta_invalido (__main__.PruebasRAG.test_09_tipo_consulta_invalido) ... ok
+test_10_top_k_invalido (__main__.PruebasRAG.test_10_top_k_invalido) ... ok
+test_11_limite_de_fragmentos (__main__.PruebasRAG.test_11_limite_de_fragmentos) ... ok
+test_12_referencias_completas (__main__.PruebasRAG.test_12_referencias_completas) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.078s
+
+OK

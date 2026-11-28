@@ -1,0 +1,37 @@
+{
+  "inicio": "2026-11-28T01:32:52.755Z",
+  "fin": "2026-11-28T01:33:08.851Z",
+  "entorno": {
+    "plataforma": "win32",
+    "version": "10.0.26300",
+    "arquitectura": "x64",
+    "node": "v22.14.0"
+  },
+  "resumen": {
+    "suites": 4,
+    "aprobadas": 4,
+    "fallidas": 0
+  },
+  "resultados": [
+    {
+      "suite": "MCP",
+      "estado": "APROBADA",
+      "codigo": 0
+    },
+    {
+      "suite": "RAG",
+      "estado": "APROBADA",
+      "codigo": 0
+    },
+    {
+      "suite": "Agente",
+      "estado": "APROBADA",
+      "codigo": 0
+    },
+    {
+      "suite": "QA",
+      "estado": "APROBADA",
+      "codigo": 0
+    }
+  ]
+}
