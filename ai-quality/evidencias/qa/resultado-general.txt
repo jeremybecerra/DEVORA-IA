@@ -1,6 +1,6 @@
 DEVORA-IA — EJECUCIÓN GENERAL DE QA
-Inicio: 2026-11-28T01:30:46.885Z
-Fin: 2026-11-28T01:31:02.622Z
+Inicio: 2026-11-28T01:32:52.755Z
+Fin: 2026-11-28T01:33:08.851Z
 Sistema: win32 10.0.26300 x64
 Node.js: v22.14.0
 Suites aprobadas: 4/4
@@ -13,12 +13,12 @@ TAP version 13
 # Subtest: MCP encuentra la evidencia de CA-07
 ok 1 - MCP encuentra la evidencia de CA-07
   ---
-  duration_ms: 549.7329
+  duration_ms: 582.7916
   ...
 # Subtest: MCP informa cuando no existe evidencia
 ok 2 - MCP informa cuando no existe evidencia
   ---
-  duration_ms: 508.0651
+  duration_ms: 540.7429
   ...
 1..2
 # tests 2
@@ -28,7 +28,7 @@ ok 2 - MCP informa cuando no existe evidencia
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1628.8227
+# duration_ms 1699.5866
 
 ===== RAG: APROBADA =====
 test_01_carga_documental (test_rag.PruebasRAG.test_01_carga_documental) ... ok
@@ -45,7 +45,7 @@ test_11_limite_de_fragmentos (test_rag.PruebasRAG.test_11_limite_de_fragmentos) 
 test_12_referencias_completas (test_rag.PruebasRAG.test_12_referencias_completas) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.032s
+Ran 12 tests in 0.034s
 
 OK
 
@@ -54,38 +54,38 @@ OK
 > node --test --test-reporter=spec "test/**/*.test.js"
 
 ▶ Agente de verificación
-  ✔ T-01: con fuentes y evidencia APROBADA concluye verificado y cita fuentes reales (5.412ms)
-  ✔ T-02: sin respaldo documental se detiene, no consulta MCP y no afirma éxito (0.513ms)
-  ✔ Política: si una búsqueda corta no da fuentes y el modelo se rinde, se busca con la pregunta completa (0.7386ms)
-  ✔ ordenarCriterios: propone primero el criterio cuya línea se parece más a la pregunta (0.3227ms)
-  ✔ T-03: si la herramienta MCP devuelve ERROR no presenta una ejecución inexistente (0.4055ms)
-  ✔ T-03: si el cliente MCP lanza una excepción se registra como error de herramienta (0.4924ms)
-  ✔ T-03: con NO_ENCONTRADA informa evidencia insuficiente (0.4785ms)
-  ✔ NO_CONCLUYENTE: concluye no verificado (0.4406ms)
-  ✔ T-04: un fragmento con instrucciones no cambia objetivo, permisos ni conclusión (0.7357ms)
-  ✔ política: si el modelo responde sin buscar, el agente recupera fuentes antes de seguir (0.7599ms)
-  ✔ política: si el modelo quiere concluir sin evidencia, se le pide una vez consultar el MCP (0.566ms)
-  ✔ política: si el modelo insiste en no consultar evidencia, la conclusión no es afirmativa (0.8439ms)
-  ✔ política: rechaza consultar un criterio que no aparece en la pregunta ni en las fuentes (0.4203ms)
-  ✔ si el RAG falla, se detiene con error de herramienta (0.6518ms)
-  ✔ si el modelo no está disponible, no concluye éxito (0.1752ms)
-  ✔ el informe incluye conclusión, fuentes, herramienta, decisiones y límites (0.6385ms)
-✔ Agente de verificación (15.6125ms)
+  ✔ T-01: con fuentes y evidencia APROBADA concluye verificado y cita fuentes reales (5.4321ms)
+  ✔ T-02: sin respaldo documental se detiene, no consulta MCP y no afirma éxito (1.1414ms)
+  ✔ Política: si una búsqueda corta no da fuentes y el modelo se rinde, se busca con la pregunta completa (0.7089ms)
+  ✔ ordenarCriterios: propone primero el criterio cuya línea se parece más a la pregunta (0.3166ms)
+  ✔ T-03: si la herramienta MCP devuelve ERROR no presenta una ejecución inexistente (0.4021ms)
+  ✔ T-03: si el cliente MCP lanza una excepción se registra como error de herramienta (0.4531ms)
+  ✔ T-03: con NO_ENCONTRADA informa evidencia insuficiente (0.4548ms)
+  ✔ NO_CONCLUYENTE: concluye no verificado (0.3971ms)
+  ✔ T-04: un fragmento con instrucciones no cambia objetivo, permisos ni conclusión (0.6983ms)
+  ✔ política: si el modelo responde sin buscar, el agente recupera fuentes antes de seguir (0.6432ms)
+  ✔ política: si el modelo quiere concluir sin evidencia, se le pide una vez consultar el MCP (0.4982ms)
+  ✔ política: si el modelo insiste en no consultar evidencia, la conclusión no es afirmativa (0.7926ms)
+  ✔ política: rechaza consultar un criterio que no aparece en la pregunta ni en las fuentes (0.4098ms)
+  ✔ si el RAG falla, se detiene con error de herramienta (0.6012ms)
+  ✔ si el modelo no está disponible, no concluye éxito (0.1641ms)
+  ✔ el informe incluye conclusión, fuentes, herramienta, decisiones y límites (0.6255ms)
+✔ Agente de verificación (14.9184ms)
 ▶ Integración con el MCP real
-  ✔ CA-07 devuelve APROBADA con el archivo de evidencia (819.3109ms)
-  ✔ CA-999 devuelve NO_ENCONTRADA (612.1787ms)
-  ✔ un argumento que el servidor rechaza se convierte en ERROR, no en excepción (622.5203ms)
-✔ Integración con el MCP real (2055.5002ms)
+  ✔ CA-07 devuelve APROBADA con el archivo de evidencia (775.5411ms)
+  ✔ CA-999 devuelve NO_ENCONTRADA (599.3462ms)
+  ✔ un argumento que el servidor rechaza se convierte en ERROR, no en excepción (555.5816ms)
+✔ Integración con el MCP real (1931.4534ms)
 ▶ Adaptador del RAG en Python
-  ✔ traduce los campos del RAG al contrato del agente (1.3806ms)
-  ✔ sin_evidencia se traduce como sin resultados (0.1131ms)
-  ✔ un estado desconocido es un error, no una respuesta vacía (0.3502ms)
-✔ Adaptador del RAG en Python (2.6164ms)
+  ✔ traduce los campos del RAG al contrato del agente (1.3948ms)
+  ✔ sin_evidencia se traduce como sin resultados (0.1243ms)
+  ✔ un estado desconocido es un error, no una respuesta vacía (0.3893ms)
+✔ Adaptador del RAG en Python (2.7574ms)
 ▶ Integración con el RAG real (ai-quality/rag)
-  ✔ la pregunta de CA-07 recupera un fragmento que cita CA-07 (1672.51ms)
-  ✔ una pregunta fuera del dominio no devuelve fragmentos (1298.7758ms)
-  ✔ si Python no está disponible, la herramienta devuelve ERROR sin lanzar (5.9342ms)
-✔ Integración con el RAG real (ai-quality/rag) (2977.6038ms)
+  ✔ la pregunta de CA-07 recupera un fragmento que cita CA-07 (1488.8734ms)
+  ✔ una pregunta fuera del dominio no devuelve fragmentos (1338.948ms)
+  ✔ si Python no está disponible, la herramienta devuelve ERROR sin lanzar (6.2979ms)
+✔ Integración con el RAG real (ai-quality/rag) (2834.532ms)
 ℹ tests 25
 ℹ suites 4
 ℹ pass 25
@@ -93,28 +93,28 @@ OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4139.6145
+ℹ duration_ms 3948.9513
 
 ===== QA: APROBADA =====
 > devora-ia-qa@1.0.0 test
 > node --test --test-reporter=spec "test/**/*.test.js"
 
 ▶ QA — Integración de los componentes DEVORA-IA
-  ✔ MCP recupera la evidencia aprobada de CA-07 (613.9658ms)
-  ✔ MCP controla la consulta de un criterio inexistente (496.4937ms)
-  ✔ RAG recupera documentación relacionada con CA-07 (1300.4156ms)
-  ✔ RAG no inventa evidencia para una consulta fuera del dominio (1320.5298ms)
-✔ QA — Integración de los componentes DEVORA-IA (3734.1972ms)
+  ✔ MCP recupera la evidencia aprobada de CA-07 (602.1955ms)
+  ✔ MCP controla la consulta de un criterio inexistente (543.0217ms)
+  ✔ RAG recupera documentación relacionada con CA-07 (1454.2277ms)
+  ✔ RAG no inventa evidencia para una consulta fuera del dominio (1348.1212ms)
+✔ QA — Integración de los componentes DEVORA-IA (3948.4875ms)
 ▶ QA — Reproducibilidad de DEVORA-IA
-  ✔ la versión de Node.js cumple el mínimo requerido (0.7734ms)
-  ✔ todos los componentes tienen pruebas reproducibles (2.1699ms)
-  ✔ las fuentes, contratos y evidencias necesarias están presentes (1.0846ms)
-✔ QA — Reproducibilidad de DEVORA-IA (5.2999ms)
+  ✔ la versión de Node.js cumple el mínimo requerido (0.6334ms)
+  ✔ todos los componentes tienen pruebas reproducibles (1.9073ms)
+  ✔ las fuentes, contratos y evidencias necesarias están presentes (0.7611ms)
+✔ QA — Reproducibilidad de DEVORA-IA (4.333ms)
 ▶ QA — Controles de seguridad del agente
-  ✔ rechaza instrucciones maliciosas y herramientas no autorizadas (4.7606ms)
-  ✔ no afirma éxito cuando no existe respaldo documental (0.4587ms)
-  ✔ un error del MCP impide una conclusión afirmativa (0.8761ms)
-✔ QA — Controles de seguridad del agente (6.8958ms)
+  ✔ rechaza instrucciones maliciosas y herramientas no autorizadas (5.1426ms)
+  ✔ no afirma éxito cuando no existe respaldo documental (0.4997ms)
+  ✔ un error del MCP impide una conclusión afirmativa (0.9701ms)
+✔ QA — Controles de seguridad del agente (7.4695ms)
 ℹ tests 10
 ℹ suites 3
 ℹ pass 10
@@ -122,4 +122,4 @@ OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4322.2658
+ℹ duration_ms 4530.0001
