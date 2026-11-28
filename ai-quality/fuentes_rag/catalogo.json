@@ -1,0 +1,26 @@
+[
+    {
+        "id": "DOC-01",
+        "titulo": "Documentación general de DEVORA",
+        "archivo": "DOC-01_README.md",
+        "origen": "README.md",
+        "version": "6fb0a32",
+        "tipo": "Documentacion general y criterios de aceptacion"
+    },
+    {
+        "id": "DOC-02",
+        "titulo": "Contrato de la API REST",
+        "archivo": "DOC-02_API.md",
+        "origen": "backend/API.md",
+        "version": "6fb0a32",
+        "tipo": "Contrato tecnico"
+    },
+    {
+        "id": "DOC-03",
+        "titulo": "Documentación técnica del backend",
+        "archivo": "DOC-03_BACKEND.md",
+        "origen": "backend/README.md",
+        "version": "6fb0a32",
+        "tipo": "Documentacion tecnica"
+    }
+]

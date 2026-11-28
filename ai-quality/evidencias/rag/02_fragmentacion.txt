@@ -1,0 +1,77 @@
+============================================================
+DEVORA-IA - FRAGMENTACION DOCUMENTAL
+============================================================
+Documentos procesados: 3
+Fragmentos generados: 69
+DOC-01: 37 fragmentos
+DOC-02: 22 fragmentos
+DOC-03: 10 fragmentos
+
+PRIMEROS CINCO FRAGMENTOS
+------------------------------------------------------------
+ID: DOC-01-F001
+Fuente: README.md
+Version: 6fb0a32
+Seccion: DEVORA
+Lineas: 1-8
+Caracteres: 205
+# DEVORA
+
+**Comparte la mesa, no la confusión.**
+
+Sistema de gestión de pedidos individuales para mesas grupales de restaurantes.
+
+Proyecto de Ingeniería de Software — Universidad Privada Boliviana (U
+------------------------------------------------------------
+ID: DOC-01-F002
+Fuente: README.md
+Version: 6fb0a32
+Seccion: 1. Descripción
+Lineas: 9-14
+Caracteres: 457
+## 1. Descripción
+
+DEVORA permite que los comensales de una mesa consulten el menú, registren pedidos y visualicen su consumo individual. El restaurante puede consultar los pedidos registrados, identi
+------------------------------------------------------------
+ID: DOC-01-F003
+Fuente: README.md
+Version: 6fb0a32
+Seccion: 2. Funcionalidades del primer incremento
+Lineas: 15-25
+Caracteres: 702
+## 2. Funcionalidades del primer incremento
+
+- Identificación de mesas mediante un enlace y registro de comensales.
+- Consulta del menú de productos y selección de cantidades.
+- Registro de pedidos in
+------------------------------------------------------------
+ID: DOC-01-F004
+Fuente: README.md
+Version: 6fb0a32
+Seccion: 3. Tecnologías utilizadas
+Lineas: 26-34
+Caracteres: 199
+## 3. Tecnologías utilizadas
+
+- HTML5, CSS3 y JavaScript (ECMAScript Modules).
+- Node.js y Express.
+- MySQL.
+- API REST con intercambio de información en JSON.
+- Git y GitHub.
+- Node.js Test Runner.
+
+------------------------------------------------------------
+ID: DOC-01-F005
+Fuente: README.md
+Version: 6fb0a32
+Seccion: 4. Arquitectura
+Lineas: 35-50
+Caracteres: 665
+## 4. Arquitectura
+
+DEVORA utiliza una arquitectura cliente-servidor. Las dos interfaces web se comunican con el backend mediante HTTP y JSON; ninguna accede directamente a MySQL.
+
+```mermaid
+flowchar
+============================================================
+Fragmentacion completada correctamente.

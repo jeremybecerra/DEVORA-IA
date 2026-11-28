@@ -1,0 +1,7 @@
+{
+    "estado": "sin_evidencia",
+    "consulta": "Que condiciones debe cumplir un pedido individual para registrarse correctamente y como se calcula su total?",
+    "mensaje": "No se encontraron fragmentos con relevancia suficiente para la consulta.",
+    "fragmentos": [],
+    "cantidad": 0
+}

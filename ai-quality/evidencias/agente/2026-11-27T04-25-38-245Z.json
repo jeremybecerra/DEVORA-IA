@@ -1,0 +1,99 @@
+{
+  "inicio": "2026-11-27T04:25:38.245Z",
+  "resultado": {
+    "conclusion": "evidencia_insuficiente",
+    "motivo": "La documentación no contiene fuentes utilizables para responder la pregunta.",
+    "resumen": "No se puede afirmar que el criterio se cumple. La documentación no contiene fuentes utilizables para responder la pregunta.",
+    "fuentes": [],
+    "fuentes_detalle": [],
+    "fragmentos_descartados": [],
+    "herramienta": "consultar_resultado_prueba",
+    "pruebas": [],
+    "limites": [
+      "La conclusión la calcula el código a partir de los registros; el modelo de lenguaje solo redacta el resumen."
+    ],
+    "modelo": "qwen2.5:3b (Ollama local)"
+  },
+  "eventos": [
+    {
+      "paso": 1,
+      "ts": "2026-11-27T04:25:38.245Z",
+      "tipo": "solicitud",
+      "detalle": "¿Qué evidencia demuestra que no se duplican pedidos cuando el comensal reenvía la misma Idempotency-Key?"
+    },
+    {
+      "paso": 2,
+      "ts": "2026-11-27T04:25:38.247Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 1)."
+    },
+    {
+      "paso": 3,
+      "ts": "2026-11-27T04:25:40.466Z",
+      "tipo": "respuesta_llm",
+      "detalle": "El modelo propone usar herramientas.",
+      "datos": {
+        "llamadas": [
+          {
+            "nombre": "buscar_requisitos",
+            "argumentos": {
+              "consulta": "CA-07"
+            }
+          }
+        ],
+        "texto": "Para responder a esta pregunta, necesitamos verificar si el criterio de aceptación CA-07 menciona o prueba la idempotencia de los pedidos. Vamos a buscar por el criterio CA-07 primero.\n\n",
+        "duracion_ms": 2219
+      }
+    },
+    {
+      "paso": 4,
+      "ts": "2026-11-27T04:25:40.466Z",
+      "tipo": "llamada_rag",
+      "detalle": "Se consulta la base documental.",
+      "datos": {
+        "consulta": "CA-07",
+        "k": 3
+      }
+    },
+    {
+      "paso": 5,
+      "ts": "2026-11-27T04:25:42.641Z",
+      "tipo": "resultado_rag",
+      "detalle": "0 fragmento(s) recuperado(s).",
+      "datos": {
+        "fragmentos": []
+      }
+    },
+    {
+      "paso": 6,
+      "ts": "2026-11-27T04:25:42.641Z",
+      "tipo": "decision",
+      "detalle": "Sin fuentes utilizables en esta búsqueda; se permite una reformulación."
+    },
+    {
+      "paso": 7,
+      "ts": "2026-11-27T04:25:42.641Z",
+      "tipo": "llamada_llm",
+      "detalle": "Se pide al modelo el siguiente paso (iteración 2)."
+    },
+    {
+      "paso": 8,
+      "ts": "2026-11-27T04:28:42.656Z",
+      "tipo": "decision",
+      "detalle": "El modelo no respondió; el agente se detiene sin conclusión afirmativa.",
+      "datos": {
+        "error": "No se pudo contactar a Ollama en http://127.0.0.1:11434: The operation was aborted due to timeout"
+      }
+    },
+    {
+      "paso": 9,
+      "ts": "2026-11-27T04:28:42.657Z",
+      "tipo": "conclusion",
+      "detalle": "evidencia_insuficiente: La documentación no contiene fuentes utilizables para responder la pregunta.",
+      "datos": {
+        "fuentes": [],
+        "pruebas": []
+      }
+    }
+  ]
+}

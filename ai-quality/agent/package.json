@@ -1,0 +1,16 @@
+{
+  "name": "devora-ia-agent",
+  "version": "1.0.0",
+  "description": "Agente de verificación de calidad de DEVORA: combina RAG, una herramienta MCP y un LLM local (Ollama) con reglas de seguridad en código.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node cli.js",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\""
+  },
+  "author": "Pamela Condori Mamani",
+  "license": "UNLICENSED"
+}
